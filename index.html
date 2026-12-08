@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>SimpleX interoperability lab</title>  <script type="module" crossorigin src="./assets/index-YKcTHi3X.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DACocE7F.css">
+</head>
+<body><main>
+<header><h1>SimpleX interoperability lab</h1><p>Experimental browser client · real relays · ephemeral keys</p></header>
+<section id="welcome"><button id="start">New session</button>
+<details><summary>Connection settings</summary>
+<label>WebSocket tunnel <input id="tunnel" type="url" value="wss://simplex-tunnel.citizen6775.workers.dev/v1"></label>
+<label>Receive relays (one full smp:// address per line; empty uses defaults)<textarea id="relays" rows="3"></textarea></label>
+<p>The public experimental tunnel sees your IP and relay destinations. The WASM client owns keys and runs inner TLS. Use only disposable test conversations.</p>
+</details></section>
+<p id="status" role="status" data-state="idle">Ready to start.</p>
+<section id="session" hidden><p id="profile"></p>
+<p>Reloading or ending this session loses its keys and history. No browser storage is used.</p>
+<div class="row"><button id="address">Create my contact address</button><button id="invite">Create one-time invitation</button><button id="end">End session</button></div>
+<label>My link <textarea id="my-link" readonly rows="3"></textarea></label>
+<form id="connect"><label>Contact address or invitation <input id="contact" required placeholder="Paste a SimpleX link" autocomplete="off" spellcheck="false"></label><button>Start chat</button></form>
+<div id="requests"></div><div class="chat"><nav id="friends" aria-label="Contacts"></nav><section><h2 id="chat-title">Select a contact</h2><ol id="messages" aria-label="Messages"></ol>
+<form id="send"><label>Message <input id="text" required autocomplete="off" disabled></label><button id="send-button" disabled>Send</button></form>
+</section></div></section>
+<details open><summary>Diagnostic events (no messages, keys or links)</summary><button id="export">Download diagnostics</button><ol id="events"></ol></details>
+</main></body></html>
